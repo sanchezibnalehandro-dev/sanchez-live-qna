@@ -381,3 +381,7 @@ Audience Choice for ELINA 28 is separate from Q&A question votes. Its `audience_
 INNOSTAGE's private evening on 2026-10-29 uses `/innostage.html` as a static guest landing page (program, Scramble link, Telegram), **not** a Q&A room or Q&A `event_key`. Its evening is distinct from stand activities on 2026-10-30. Do not create a Q&A room to represent the static landing page.
 
 For specific event keys, dates and routes, see `docs/EVENT_REGISTRY.md`. For verified SQL/RPC behavior, use `SUPABASE_RUNTIME_CONTRACT_2026-10-13.md` and the production runtime. Do not store current session flags or live intake status as durable rules in this document.
+
+## Проверка 30.11.2026
+
+Event Guide #28 (`63d1b1c`) независимо проверен: Node 175/175, browser smoke и PostgreSQL V2 publication PASS. Event Guide #30 (`b86c49c`): Node 179/179, browser smoke и реальная PostgreSQL 17.6 для 6 и затем 22 связей PASS. Отдельный кандидат legacy guard: `codex/kod-rosta-legacy-guard`; production не применён. Emergency stop проверен, структурный rollback с сохранением дополнительных event rooms блокируется save_v2. Полная трёхэкранная браузерная репетиция ещё не выполнена. Production остаётся неизменённым: не считать тестовые 22 комнаты live-состоянием.
