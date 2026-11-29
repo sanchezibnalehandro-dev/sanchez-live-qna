@@ -1,5 +1,8 @@
 # SANCHEZ LIVE Q&A — LIVE EVENT MODEL
 
+> **29.11.2026 — Kod Rosta:** owner requested research of independent question intake and accepted a separate Q&A session for the Dec 4 panel. The existing current-only contract below is still the actual production behavior, verified read-only in BLACK_Q_A. No schema or RPC was modified. Any event-scoped exception is a proposal, not a new general contract. See [Event Guide audit](https://github.com/sanchezibnalehandro-dev/sanchez-event-guide/blob/docs/kod-rosta-qna-audit-20261129/docs/audit/QNA_CONTINUOUS_20261129.md).
+
+
 Updated: 2026-10-25 — clarified against existing Program v2 runtime (13.10 contract); original session-control safety model preserved.
 
 ## Why this document exists
