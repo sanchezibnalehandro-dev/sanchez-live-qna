@@ -1,6 +1,6 @@
 # SANCHEZ LIVE Q&A — ARCHITECTURE DECISIONS
 
-> **29.11.2026 — Kod Rosta:** owner requested research of independent question intake and accepted a separate Q&A session for the Dec 4 panel. The existing current-only contract below is still the actual production behavior, verified read-only in BLACK_Q_A. No schema or RPC was modified. Any event-scoped exception is a proposal, not a new general contract. See [Event Guide audit](https://github.com/sanchezibnalehandro-dev/sanchez-event-guide/blob/docs/kod-rosta-qna-audit-20261129/docs/audit/QNA_CONTINUOUS_20261129.md).
+> **29.11.2026 — Kod Rosta:** owner clarified that questions must target only the current program block; research extends Q&A availability to other talks and activities (including Cyberdom), not to past/future rooms. The Dec 4 panel needs its own current-room link. The existing current-only contract below is still the actual production behavior, verified read-only in BLACK_Q_A. No schema or RPC was modified. Preserve current-only semantics; room provisioning for existing program IDs is under investigation, not an implemented change. See [Event Guide audit](https://github.com/sanchezibnalehandro-dev/sanchez-event-guide/blob/docs/kod-rosta-qna-audit-20261129/docs/audit/QNA_CONTINUOUS_20261129.md).
 
 
 Updated: 2026-10-25 — added already-shipped Program v2 and Audience Choice boundaries; original 2026-10-06 decisions preserved.
