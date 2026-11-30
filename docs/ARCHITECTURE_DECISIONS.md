@@ -1,5 +1,8 @@
 # SANCHEZ LIVE Q&A — ARCHITECTURE DECISIONS
 
+> **Код Роста · действующая контрольная точка 30.11.2026 (МСК).** 3–4 декабря, Москва; `event=kod-rosta-2026`. 22 программных блока, **11 Q&A-комнат (8+3)**, только текущий блок, ручной intake. Последний документированный read-back: 2026-11-29T23:18:55.477816+00:00, current/intake закрыты. Конфигурации 4/10/22 комнат — исторические этапы. V2 опубликован, Event Guide #28/#30/#31 merged. Guard `kod_rosta_2026_legacy_program_guard` уже применён, не повторять SQL #105 и provisioning 6/22, не снимать guard. Следующий шаг: проверка последнего Timeweb #31 и реальная сквозная репетиция; Auth/Realtime/физические устройства и сеть ещё требуют проверки. Это синхронизация документации по журналу, не новый SELECT. [Действующий статус Event Guide](https://github.com/sanchezibnalehandro-dev/sanchez-event-guide/blob/docs/kod-rosta-qna-audit-20261129/docs/PROJECT_STATE.md).
+
+
 Updated: 2026-10-25 — added already-shipped Program v2 and Audience Choice boundaries; original 2026-10-06 decisions preserved.
 
 This document records durable decisions that should not be casually changed during cleanup or visual polish.
@@ -476,3 +479,13 @@ Use:
 - GitHub `main` for code and schema snapshots; Timeweb for the actual canonical deployment; Vercel as fallback.
 
 These decisions do **not** authorize a new database, event framework, production migration, or refactor. The stable Q&A v1 rollback reference is `013f94790b1a7c10b0120c1817d0838db23716f2` on `maintenance/qna-v1`; Git rollback does not roll back Supabase.
+
+## Завершение изолированной приёмки · 30.11.2026 (исторический этап; не выполнять как план)
+
+Event Guide #30 `2b37254`, ModeratorLive #105 `4167490`: синхронная браузерная репетиция трёх реальных страниц через локальные API-адаптеры и PostgreSQL 17.6 завершена PASS для 22 связанных блоков с legacy guard; 8 контрольных состояний, 24 скриншота по отчёту, 0 ошибок JS в журнале. Внешние backend заблокированы; Auth/PostgREST/Realtime, физические устройства и сеть площадки не подтверждены. Новые коммиты добавляют тестовый runner, evidence и документацию; runtime и SQL guard относительно предыдущих проверенных кандидатов не изменены. Все PR остаются draft/unmerged. Production не изменён; последняя подтверждённая база: 22 блока, 4 комнаты, новый live-снимок нужен перед выпуском. [Release Runbook](https://github.com/sanchezibnalehandro-dev/sanchez-event-guide/blob/2b3725456bae872cf2d10f18430807149e3f2e72/docs/KOD_ROSTA_RELEASE_RUNBOOK.md).
+
+Перед выпуском V2 явно перенести девять описаний из [V2_CONTENT_20261129.md](https://github.com/sanchezibnalehandro-dev/sanchez-event-guide/blob/63d1b1cb2a7aa1e8771b37162eb18162c6d9ac0b/docs/V2_CONTENT_20261129.md) в черновик Operator Hub: merge frontend сам по себе не меняет live-данные. Не публиковать до отдельного разрешения. #28 независим; #30 после #28 retarget на main, проверить diff; guard #105 до этапа 22, не применять автоматически. Решение владельца о риске отсутствия структурного отката требуется до первого provisioning; emergency stop его не заменяет. GitHub Actions #28/#30 на проверенных HEAD failure; Vercel success; #105 regression success. Причина последних failure независимо не подтверждена. Производственный выпуск и боевая репетиция — следующие этапы, не завершённые проверки.
+
+## Kod Rosta — release checkpoint 30.11.2026 (исторический этап; не выполнять как план)
+
+Fresh read-only BLACK_Q_A: 22 program IDs (115–136), four existing room links 118→38, 120→39, 123→40, 125→41; 0 current/open, 1 existing question and 0 votes; legacy guard not applied. Program, room and metadata rows match the tested #28 fixture exactly. The local 22-room rehearsal PASS is not production status. [Event Guide release runbook](https://github.com/sanchezibnalehandro-dev/sanchez-event-guide/blob/feat/kod-rosta-current-block-qna/docs/KOD_ROSTA_RELEASE_RUNBOOK.md) and [current handoff](https://github.com/sanchezibnalehandro-dev/sanchez-event-guide/blob/docs/kod-rosta-qna-audit-20261129/docs/HANDOFF.md) are authoritative for release order. Next: independent V2 #28 review/deploy/content read-back; then #30, six links, #105 guard, remaining twelve only after separate approvals and checks. Preserve current-only and other events. Emergency stop is not structural rollback. No production writes, merge or deploy. Auth/PostgREST/Realtime and physical/network acceptance pending.
